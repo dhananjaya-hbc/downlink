@@ -1,58 +1,42 @@
-// TEMPORARY test screen for Step 2: proves tokens + fonts work.
-import { ScrollView, Text, View } from 'react-native';
+// TEMPORARY preview screen for Step 3: shows every base component.
+import { ScrollView, View } from 'react-native';
 
+import { AppText } from '@/components/AppText';
+import { Button } from '@/components/Button';
+import { EmptyState } from '@/components/EmptyState';
+import { ErrorState } from '@/components/ErrorState';
+import { LoadingState } from '@/components/LoadingState';
+import { Screen } from '@/components/Screen';
+import { Stamp } from '@/components/Stamp';
+import { TextField } from '@/components/TextField';
 import { useTheme } from '@/theme/useTheme';
 
-export default function ThemePreview() {
-  const t = useTheme();
-  const swatches = Object.entries(t.colors);
-
+export default function ComponentPreview() {
+  const { spacing } = useTheme();
   return (
-    <ScrollView style={{ backgroundColor: t.colors.background }}>
-      <View style={{ padding: t.spacing.xl, paddingTop: 64 }}>
-        <Text
-          style={{
-            fontFamily: t.fontFamily.monoBold,
-            fontSize: 28,
-            color: t.colors.text,
-          }}
-        >
-          DOWNLINK
-        </Text>
-        <Text style={{ fontFamily: t.fontFamily.body, color: t.colors.textMuted }}>
-          Space news, received. (IBM Plex Sans body text)
-        </Text>
-        {swatches.map(([name, value]) => (
-          <View
-            key={name}
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              marginTop: t.spacing.sm,
-            }}
-          >
-            <View
-              style={{
-                width: 48,
-                height: 48,
-                backgroundColor: value,
-                borderWidth: t.borderWidth,
-                borderColor: t.colors.border,
-                borderRadius: t.radius.sm,
-              }}
-            />
-            <Text
-              style={{
-                marginLeft: t.spacing.md,
-                fontFamily: t.fontFamily.mono,
-                color: t.colors.text,
-              }}
-            >
-              {name.toUpperCase()}
-            </Text>
-          </View>
-        ))}
-      </View>
-    </ScrollView>
+    <Screen>
+      <ScrollView>
+        <AppText variant="title">DOWNLINK</AppText>
+        <AppText variant="label">TX-24813 · NASA</AppText>
+        <AppText variant="caption">Space news, received.</AppText>
+
+        <View style={{ marginVertical: spacing.lg }}>
+          <Stamp label="Received" />
+        </View>
+
+        <TextField label="Callsign" placeholder="emilys" />
+        <TextField label="Passcode" placeholder="••••••" error="Passcode is required" />
+
+        <Button label="Initiate downlink" icon="radio" onPress={() => {}} />
+        <View style={{ height: spacing.md }} />
+        <Button label="End session" variant="outline" icon="log-out" onPress={() => {}} />
+
+        <View style={{ height: spacing.xl }} />
+        <LoadingState />
+        <ErrorState message="Could not reach the ground station." onRetry={() => {}} />
+        {/* TODO (your turn): write your own title + message here */}
+        <EmptyState title="TITLE HERE" message="Message here" />
+      </ScrollView>
+    </Screen>
   );
 }

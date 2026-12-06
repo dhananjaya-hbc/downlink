@@ -61,7 +61,7 @@ export function TelexSlip({ article, onPress }: Props) {
             source={{ uri: article.image_url }}
             style={{
               width: '100%',
-              height: 150,
+              aspectRatio: 16 / 9, // scales with the card width instead of a fixed height
               marginVertical: spacing.md,
               backgroundColor: colors.background,
             }}

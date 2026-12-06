@@ -67,7 +67,7 @@ export default function DetailsScreen({ route }: Props) {
         {article.image_url ? (
           <Image
             source={{ uri: article.image_url }}
-            style={{ width: '100%', height: 200, marginVertical: spacing.lg }}
+            style={{ width: '100%', aspectRatio: 16 / 9, marginVertical: spacing.lg }}
             contentFit="cover"
             cachePolicy="disk"
             accessibilityLabel={article.title}

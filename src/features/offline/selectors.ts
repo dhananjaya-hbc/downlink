@@ -4,6 +4,8 @@ import type { Article } from '@/features/articles/types';
 export const selectIsOnline = (state: RootState) => state.network.isConnected;
 export const selectJustReconnected = (state: RootState) => state.network.justReconnected;
 
+export const selectSyncedCount = (state: RootState) => state.network.syncedCount;
+
 export const selectLastArticles = (state: RootState) => state.cache.lastArticles;
 export const selectLastSyncedAt = (state: RootState) => state.cache.lastSyncedAt;
 

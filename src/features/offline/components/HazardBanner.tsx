@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { useAppSelector } from '@/app/hooks';
 import { AppText } from '@/components/AppText';
 import { useTheme } from '@/theme/useTheme';
-import { selectIsOnline, selectJustReconnected } from '../selectors';
+import { selectIsOnline, selectJustReconnected, selectSyncedCount } from '../selectors';
 
 // Diagonal warning stripes: narrow alternating bars, each skewed
 function Stripes() {
@@ -28,6 +28,7 @@ function Stripes() {
 export function HazardBanner() {
   const isOnline = useAppSelector(selectIsOnline);
   const justReconnected = useAppSelector(selectJustReconnected);
+  const syncedCount = useAppSelector(selectSyncedCount);
   const { colors, spacing } = useTheme();
 
   if (!isOnline) {
@@ -71,6 +72,7 @@ export function HazardBanner() {
       >
         <AppText variant="label" color={colors.background} style={{ fontSize: 11 }}>
           DOWNLINK RESTORED
+          {syncedCount !== null ? ` · ${syncedCount} TRANSMISSIONS SYNCED` : ''}
         </AppText>
       </View>
     );

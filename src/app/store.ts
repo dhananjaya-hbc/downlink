@@ -16,11 +16,15 @@ import authReducer from '@/features/auth/authSlice';
 import favouritesReducer from '@/features/favourites/favouritesSlice';
 import cacheReducer from '@/features/offline/cacheSlice';
 import networkReducer from '@/features/offline/networkSlice';
-import { createPersistConfig } from './persistConfig';
+import { createAuthPersistConfig, createPersistConfig } from './persistConfig';
 
 // Every slice / API reducer is added here as we build it.
 const rootReducer = combineReducers({
-  auth: authReducer,
+  // Nested persist: only auth.user is saved (see persistConfig.ts); the token never is
+  auth: persistReducer(
+    createAuthPersistConfig<ReturnType<typeof authReducer>>(),
+    authReducer,
+  ),
   network: networkReducer, // NOT persisted: connectivity is only true right now
   cache: cacheReducer, // persisted: the last article list (onboard records)
   favourites: favouritesReducer, // persisted (see persistConfig.ts)

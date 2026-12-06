@@ -13,3 +13,13 @@ export function createPersistConfig<S>(): PersistConfig<S> {
     whitelist: PERSISTED_KEYS,
   };
 }
+
+// The signed-in user's profile (id, username, first name) is saved so the app can open
+// offline. It is NOT the token: the token stays in SecureStore only.
+export function createAuthPersistConfig<S>(): PersistConfig<S> {
+  return {
+    key: 'auth',
+    storage: AsyncStorage,
+    whitelist: ['user'],
+  };
+}

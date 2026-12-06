@@ -3,7 +3,8 @@ import type { NavigatorScreenParams } from '@react-navigation/native';
 // One param list per navigator. `undefined` = the screen takes no params.
 
 export type AuthStackParamList = {
-  Login: undefined;
+  // registered: true after a successful Enlist, so Login can show a message
+  Login: { registered?: boolean } | undefined;
   Register: undefined;
 };
 

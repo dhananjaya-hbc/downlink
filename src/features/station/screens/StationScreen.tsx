@@ -15,6 +15,7 @@ import {
 import { useTheme } from '@/theme/useTheme';
 import { formatRelativeTime } from '@/utils/relativeTime';
 import { StatRow } from '../components/StatRow';
+import { selectThemeMode, toggleMode } from '../themeSlice';
 
 export default function StationScreen() {
   const dispatch = useAppDispatch();
@@ -23,6 +24,7 @@ export default function StationScreen() {
   const loggedCount = useAppSelector(selectFavourites).length;
   const lastSyncedAt = useAppSelector(selectLastSyncedAt);
   const isOnline = useAppSelector(selectIsOnline);
+  const mode = useAppSelector(selectThemeMode);
   const { spacing } = useTheme();
 
   return (
@@ -54,6 +56,16 @@ export default function StationScreen() {
         </StatRow>
 
         <View style={{ marginTop: spacing.xl }}>
+          {/* Shows the mode you would switch TO */}
+          <Button
+            label={mode === 'day' ? 'Night Ops' : 'Day Ops'}
+            variant="outline"
+            icon={mode === 'day' ? 'moon' : 'sun'}
+            onPress={() => dispatch(toggleMode())}
+          />
+        </View>
+
+        <View style={{ marginTop: spacing.md }}>
           <Button
             label="End Session"
             variant="outline"

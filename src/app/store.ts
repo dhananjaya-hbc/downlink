@@ -14,6 +14,7 @@ import { articlesApi } from '@/features/articles/articlesApi';
 import { authApi } from '@/features/auth/authApi';
 import authReducer from '@/features/auth/authSlice';
 import favouritesReducer from '@/features/favourites/favouritesSlice';
+import cacheReducer from '@/features/offline/cacheSlice';
 import networkReducer from '@/features/offline/networkSlice';
 import { createPersistConfig } from './persistConfig';
 
@@ -21,6 +22,7 @@ import { createPersistConfig } from './persistConfig';
 const rootReducer = combineReducers({
   auth: authReducer,
   network: networkReducer, // NOT persisted: connectivity is only true right now
+  cache: cacheReducer, // persisted: the last article list (onboard records)
   favourites: favouritesReducer, // persisted (see persistConfig.ts)
   [authApi.reducerPath]: authApi.reducer,
   [articlesApi.reducerPath]: articlesApi.reducer,

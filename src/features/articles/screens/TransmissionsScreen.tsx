@@ -1,23 +1,39 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { FlatList, RefreshControl } from 'react-native';
+import { FlatList, RefreshControl, View } from 'react-native';
 
+import { useAppSelector } from '@/app/hooks';
+import { AppText } from '@/components/AppText';
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
 import { LoadingState } from '@/components/LoadingState';
 import { Screen } from '@/components/Screen';
+import { Stamp } from '@/components/Stamp';
+import {
+  selectIsOnline,
+  selectLastArticles,
+  selectLastSyncedAt,
+} from '@/features/offline/selectors';
 import type { TransmissionsStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/useTheme';
+import { formatRelativeTime } from '@/utils/relativeTime';
 import { useGetArticlesQuery } from '../articlesApi';
 import { TelexSlip } from '../components/TelexSlip';
 
 type Props = NativeStackScreenProps<TransmissionsStackParamList, 'Transmissions'>;
 
 export default function TransmissionsScreen({ navigation }: Props) {
-  const { colors } = useTheme();
+  const { colors, spacing } = useTheme();
   const { data, isLoading, isFetching, error, refetch } = useGetArticlesQuery();
+  const isOnline = useAppSelector(selectIsOnline);
+  const onboard = useAppSelector(selectLastArticles);
+  const lastSyncedAt = useAppSelector(selectLastSyncedAt);
 
-  // Pick exactly one state to show
-  if (isLoading) {
+  // Fresh data if we have it, otherwise the saved onboard copy
+  const articles = data ?? onboard;
+  const usingOnboardCopy = !isOnline || !!error || data === undefined;
+
+  // Error / loading screens only when there is NOTHING to show
+  if (articles.length === 0 && isLoading) {
     return (
       <Screen>
         <LoadingState />
@@ -25,7 +41,7 @@ export default function TransmissionsScreen({ navigation }: Props) {
     );
   }
 
-  if (error) {
+  if (articles.length === 0 && error) {
     return (
       <Screen>
         <ErrorState message="Could not receive transmissions." onRetry={refetch} />
@@ -36,9 +52,28 @@ export default function TransmissionsScreen({ navigation }: Props) {
   return (
     <Screen padded={false}>
       <FlatList
-        data={data}
+        data={articles}
         keyExtractor={(item) => String(item.id)}
         contentContainerStyle={{ padding: 16, flexGrow: 1 }}
+        ListHeaderComponent={
+          usingOnboardCopy && articles.length > 0 ? (
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginBottom: spacing.lg,
+              }}
+            >
+              <Stamp label="Onboard copy" color={colors.secondary} />
+              {lastSyncedAt ? (
+                <AppText variant="label" color={colors.textMuted}>
+                  Last sync {formatRelativeTime(new Date(lastSyncedAt).toISOString())}
+                </AppText>
+              ) : null}
+            </View>
+          ) : undefined
+        }
         renderItem={({ item }) => (
           <TelexSlip
             article={item}

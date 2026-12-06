@@ -8,8 +8,10 @@ import { ErrorState } from '@/components/ErrorState';
 import { LoadingState } from '@/components/LoadingState';
 import { Screen } from '@/components/Screen';
 import { Stamp } from '@/components/Stamp';
-import type { TransmissionsStackParamList } from '@/navigation/types';
+import { useAppSelector } from '@/app/hooks';
 import { LogButton } from '@/features/favourites/components/LogButton';
+import { selectOfflineArticleById } from '@/features/offline/selectors';
+import type { TransmissionsStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/useTheme';
 import { formatRelativeTime } from '@/utils/relativeTime';
 import { useGetArticleQuery } from '../articlesApi';
@@ -19,9 +21,12 @@ type Props = NativeStackScreenProps<TransmissionsStackParamList, 'Details'>;
 export default function DetailsScreen({ route }: Props) {
   const { id } = route.params; // the ONLY thing we receive; the rest is loaded here
   const { colors, spacing } = useTheme();
-  const { data: article, isLoading, error, refetch } = useGetArticleQuery(id);
+  const { data, isLoading, refetch } = useGetArticleQuery(id);
+  // No network? Look the id up in favourites, then in the cached list.
+  const savedCopy = useAppSelector(selectOfflineArticleById(id));
+  const article = data ?? savedCopy;
 
-  if (isLoading) {
+  if (!article && isLoading) {
     return (
       <Screen>
         <LoadingState />
@@ -29,7 +34,7 @@ export default function DetailsScreen({ route }: Props) {
     );
   }
 
-  if (error || !article) {
+  if (!article) {
     return (
       <Screen>
         {/* TODO (your turn): write your own message in Downlink style */}
@@ -51,7 +56,12 @@ export default function DetailsScreen({ route }: Props) {
           <AppText variant="label" color={colors.textMuted} style={{ flex: 1 }}>
             TX-{article.id} · {article.news_site}
           </AppText>
-          <Stamp label="Decoded" color={colors.success} />
+          {/* data is undefined when we are showing the saved copy */}
+          {data ? (
+            <Stamp label="Decoded" color={colors.success} />
+          ) : (
+            <Stamp label="Onboard copy" color={colors.secondary} />
+          )}
         </View>
 
         {article.image_url ? (

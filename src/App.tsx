@@ -8,6 +8,7 @@ import { PersistGate } from 'redux-persist/integration/react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { persistor, store } from '@/app/store';
+import { NetworkEffects } from '@/features/offline/components/NetworkEffects';
 import RootNavigator from '@/navigation/RootNavigator';
 import { fontAssets } from '@/theme/fonts';
 import { ThemeProvider } from '@/theme/ThemeProvider';
@@ -42,6 +43,7 @@ export default function App() {
     <Provider store={store}>
       {/* PersistGate waits until saved state is loaded from AsyncStorage */}
       <PersistGate loading={null} persistor={persistor}>
+        <NetworkEffects />
         <SafeAreaProvider>
           <ThemeProvider mode="day">
             <NavigationContainer theme={navTheme}>

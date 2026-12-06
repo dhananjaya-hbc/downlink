@@ -9,6 +9,7 @@ import { LoadingState } from '@/components/LoadingState';
 import { Screen } from '@/components/Screen';
 import { Stamp } from '@/components/Stamp';
 import type { TransmissionsStackParamList } from '@/navigation/types';
+import { LogButton } from '@/features/favourites/components/LogButton';
 import { useTheme } from '@/theme/useTheme';
 import { formatRelativeTime } from '@/utils/relativeTime';
 import { useGetArticleQuery } from '../articlesApi';
@@ -73,7 +74,11 @@ export default function DetailsScreen({ route }: Props) {
         </AppText>
         <AppText>{article.summary}</AppText>
 
-        <View style={{ marginTop: spacing.xl }}>
+        <View style={{ marginTop: spacing.lg, alignItems: 'flex-start' }}>
+          <LogButton article={article} showLabel />
+        </View>
+
+        <View style={{ marginTop: spacing.md }}>
           <Button label="Open full report" icon="external-link" onPress={openReport} />
         </View>
       </ScrollView>

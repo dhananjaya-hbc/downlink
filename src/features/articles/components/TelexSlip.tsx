@@ -3,6 +3,9 @@ import { Pressable, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Stamp } from '@/components/Stamp';
+import { useAppSelector } from '@/app/hooks';
+import { LogButton } from '@/features/favourites/components/LogButton';
+import { selectIsFavourite } from '@/features/favourites/favouritesSlice';
 import { useTheme } from '@/theme/useTheme';
 import { formatRelativeTime } from '@/utils/relativeTime';
 import type { Article } from '../types';
@@ -15,6 +18,7 @@ interface Props {
 // One article as a paper telex slip
 export function TelexSlip({ article, onPress }: Props) {
   const { colors, spacing, radius, borderWidth } = useTheme();
+  const isLogged = useAppSelector(selectIsFavourite(article.id));
 
   return (
     <Pressable
@@ -74,13 +78,20 @@ export function TelexSlip({ article, onPress }: Props) {
           {article.summary}
         </AppText>
 
-        <AppText
-          variant="label"
-          color={colors.textMuted}
-          style={{ marginTop: spacing.md }}
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            marginTop: spacing.sm,
+          }}
         >
-          {formatRelativeTime(article.published_at)}
-        </AppText>
+          <AppText variant="label" color={colors.textMuted}>
+            {formatRelativeTime(article.published_at)}
+          </AppText>
+          {isLogged ? <Stamp label="Logged" color={colors.success} rotate={-4} /> : null}
+          <LogButton article={article} />
+        </View>
       </View>
 
       <View style={{ position: 'absolute', top: spacing.lg, right: spacing.sm }}>

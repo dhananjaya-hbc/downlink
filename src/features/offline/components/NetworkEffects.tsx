@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { startNetworkListener } from '@/app/setupNetworkListeners';
+import { startNetworkListeners } from '@/app/setupNetworkListeners';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { clearReconnected } from '../networkSlice';
 import { selectJustReconnected } from '../selectors';
@@ -10,8 +10,8 @@ export function NetworkEffects() {
   const dispatch = useAppDispatch();
   const justReconnected = useAppSelector(selectJustReconnected);
 
-  // 1) Listen to NetInfo for the lifetime of the app
-  useEffect(() => startNetworkListener(dispatch), [dispatch]);
+  // 1) NetInfo + AppState -> Redux and RTK Query, for the lifetime of the app
+  useEffect(() => startNetworkListeners(dispatch), [dispatch]);
 
   // 2) Hide the "restored" bar after ~2 seconds
   useEffect(() => {

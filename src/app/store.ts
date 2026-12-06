@@ -13,11 +13,13 @@ import {
 import { articlesApi } from '@/features/articles/articlesApi';
 import { authApi } from '@/features/auth/authApi';
 import authReducer from '@/features/auth/authSlice';
+import favouritesReducer from '@/features/favourites/favouritesSlice';
 import { createPersistConfig } from './persistConfig';
 
 // Every slice / API reducer is added here as we build it.
 const rootReducer = combineReducers({
   auth: authReducer,
+  favourites: favouritesReducer, // persisted (see persistConfig.ts)
   [authApi.reducerPath]: authApi.reducer,
   [articlesApi.reducerPath]: articlesApi.reducer,
 });

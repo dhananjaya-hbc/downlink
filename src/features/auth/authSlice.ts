@@ -19,9 +19,11 @@ const authSlice = createSlice({
     setUser(state, action: PayloadAction<User>) {
       state.user = action.payload;
     },
-    // TODO (your turn): add a `clearSession` reducer that sets state.user back to null
+    clearSession(state) {
+      state.user = null;
+    },
   },
 });
 
-export const { setUser } = authSlice.actions;
+export const { setUser, clearSession } = authSlice.actions;
 export default authSlice.reducer;

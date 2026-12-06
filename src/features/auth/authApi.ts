@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-import { saveToken } from './tokenStorage';
+import { getToken, saveToken } from './tokenStorage';
 import { setUser } from './authSlice';
 import type { LoginInput } from './schemas';
 
@@ -12,10 +12,27 @@ interface LoginResponse {
   accessToken: string;
 }
 
+// Shape of GET /auth/me (only fields we use)
+interface MeResponse {
+  id: number;
+  username: string;
+  firstName: string;
+}
+
 export const authApi = createApi({
   reducerPath: 'authApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://dummyjson.com' }),
+  baseQuery: fetchBaseQuery({
+    baseUrl: 'https://dummyjson.com',
+    // Runs before every request: attach the token from SecureStore if we have one
+    prepareHeaders: async (headers) => {
+      const token = await getToken();
+      if (token) headers.set('Authorization', `Bearer ${token}`);
+      return headers;
+    },
+  }),
   endpoints: (builder) => ({
+    // "Who am I?" Used at startup to check that the saved token is still valid.
+    getMe: builder.query<MeResponse, void>({ query: () => '/auth/me' }),
     login: builder.mutation<LoginResponse, LoginInput>({
       query: (body) => ({ url: '/auth/login', method: 'POST', body }),
       // Runs when the request starts; we wait for it to succeed, then

@@ -26,7 +26,15 @@ export function AppText({ variant = 'body', color, style, ...rest }: Props) {
     caption: { fontFamily: fontFamily.body, fontSize: 13, color: colors.textMuted },
   };
 
+  // Titles and headings are announced as headings by screen readers
+  const isHeading = variant === 'title' || variant === 'heading';
+
   return (
-    <Text {...rest} style={[{ color: color ?? colors.text }, variants[variant], style]} />
+    <Text
+      accessibilityRole={isHeading ? 'header' : undefined}
+      maxFontSizeMultiplier={1.4} // a huge system font must not break stamps and banners
+      {...rest}
+      style={[{ color: color ?? colors.text }, variants[variant], style]}
+    />
   );
 }

@@ -10,6 +10,7 @@ import {
   REHYDRATE,
 } from 'redux-persist';
 
+import { articlesApi } from '@/features/articles/articlesApi';
 import { authApi } from '@/features/auth/authApi';
 import authReducer from '@/features/auth/authSlice';
 import { createPersistConfig } from './persistConfig';
@@ -18,6 +19,7 @@ import { createPersistConfig } from './persistConfig';
 const rootReducer = combineReducers({
   auth: authReducer,
   [authApi.reducerPath]: authApi.reducer,
+  [articlesApi.reducerPath]: articlesApi.reducer,
 });
 
 const persistedReducer = persistReducer(
@@ -34,7 +36,7 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }).concat(authApi.middleware),
+    }).concat(authApi.middleware, articlesApi.middleware),
 });
 
 export const persistor = persistStore(store);

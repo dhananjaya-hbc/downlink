@@ -13,8 +13,10 @@ export const registerSchema = z
     firstName: z.string().min(1, 'First name is required'),
     username: z.string().min(3, 'Username must be at least 3 characters'),
     email: z.string().email('Enter a valid email address'),
-    // TODO (your turn): also require at least one digit in the password
-    password: z.string().min(8, 'Password must be at least 8 characters'),
+    password: z
+      .string()
+      .min(8, 'Password must be at least 8 characters')
+      .regex(/\d/, 'Password must contain a number'),
     confirmPassword: z.string(),
   })
   // Cross-field rule: attach the error to confirmPassword so the form shows it there

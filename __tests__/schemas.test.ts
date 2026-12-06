@@ -56,5 +56,12 @@ describe('registerSchema', () => {
     }
   });
 
-  // TODO (your turn): add a test that 'noDigitsHere' is rejected once you add the digit rule
+  it('rejects a password with no digit', () => {
+    const result = registerSchema.safeParse({
+      ...validRegister,
+      password: 'nodigitshere',
+      confirmPassword: 'nodigitshere',
+    });
+    expect(firstError(result)).toBe('Password must contain a number');
+  });
 });

@@ -1,7 +1,9 @@
+import { View } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import DetailsScreen from '@/features/articles/screens/DetailsScreen';
 import TransmissionsScreen from '@/features/articles/screens/TransmissionsScreen';
+import { SignalDot } from '@/features/offline/components/SignalDot';
 import { CommanderBadge } from '@/features/auth/components/CommanderBadge';
 import { useTheme } from '@/theme/useTheme';
 import type { TransmissionsStackParamList } from './types';
@@ -22,7 +24,15 @@ export default function TransmissionsStack() {
       <Stack.Screen
         name="Transmissions"
         component={TransmissionsScreen}
-        options={{ title: 'TRANSMISSIONS', headerRight: () => <CommanderBadge /> }}
+        options={{
+          title: 'TRANSMISSIONS',
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <SignalDot />
+              <CommanderBadge />
+            </View>
+          ),
+        }}
       />
       <Stack.Screen
         name="Details"

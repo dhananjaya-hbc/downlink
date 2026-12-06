@@ -1,12 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Controller, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { ScrollView, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
+import { ControlledTextField } from '@/components/ControlledTextField';
 import { Screen } from '@/components/Screen';
-import { TextField } from '@/components/TextField';
 import type { AuthStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/useTheme';
 import { useLoginMutation } from '../authApi';
@@ -15,11 +15,17 @@ import { loginSchema, type LoginInput } from '../schemas';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Login'>;
 
-export default function LoginScreen({ navigation }: Props) {
+// TODO (your turn): replace with your own message in Downlink style.
+// Remember DummyJSON does not really save new users, so mention the demo account.
+const REGISTERED_MESSAGE =
+  'Enlistment received. Use the demo account: emilys / emilyspass';
+
+export default function LoginScreen({ navigation, route }: Props) {
   const { colors, spacing } = useTheme();
   const [login, { isLoading, error }] = useLoginMutation();
+  const justRegistered = route.params?.registered === true;
 
-  const { control, handleSubmit, formState } = useForm<LoginInput>({
+  const { control, handleSubmit } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema), // validation rules come from schemas.ts
     defaultValues: { username: '', password: '' },
   });
@@ -38,35 +44,29 @@ export default function LoginScreen({ navigation }: Props) {
           Demo account: emilys / emilyspass
         </AppText>
 
-        <Controller
+        {justRegistered ? (
+          <AppText
+            color={colors.success}
+            accessibilityRole="alert"
+            style={{ marginBottom: spacing.lg }}
+          >
+            {REGISTERED_MESSAGE}
+          </AppText>
+        ) : null}
+
+        <ControlledTextField
           control={control}
           name="username"
-          render={({ field }) => (
-            <TextField
-              label="Username"
-              autoCapitalize="none"
-              autoCorrect={false}
-              value={field.value}
-              onChangeText={field.onChange}
-              onBlur={field.onBlur}
-              error={formState.errors.username?.message}
-            />
-          )}
+          label="Username"
+          autoCapitalize="none"
+          autoCorrect={false}
         />
-        <Controller
+        <ControlledTextField
           control={control}
           name="password"
-          render={({ field }) => (
-            <TextField
-              label="Password"
-              secureTextEntry
-              autoCapitalize="none"
-              value={field.value}
-              onChangeText={field.onChange}
-              onBlur={field.onBlur}
-              error={formState.errors.password?.message}
-            />
-          )}
+          label="Password"
+          secureTextEntry
+          autoCapitalize="none"
         />
 
         {error ? (

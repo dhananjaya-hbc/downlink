@@ -3,7 +3,7 @@ import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from './AppText';
 
-interface Props extends TextInputProps {
+export interface TextFieldProps extends TextInputProps {
   label: string;
   error?: string;
 }
@@ -11,7 +11,7 @@ interface Props extends TextInputProps {
 // Paper-form style: label above, underline instead of a box.
 // Extra props (value, onChangeText, onBlur...) pass straight through,
 // which is exactly what react-hook-form needs later.
-export function TextField({ label, error, style, ...inputProps }: Props) {
+export function TextField({ label, error, style, ...inputProps }: TextFieldProps) {
   const { colors, fontFamily, spacing, borderWidth, touchTarget } = useTheme();
 
   return (

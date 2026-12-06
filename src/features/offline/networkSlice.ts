@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import { articlesApi } from '@/features/articles/articlesApi';
+import { flattenPages } from '@/features/articles/flattenPages';
 
 interface NetworkState {
   isConnected: boolean;
@@ -43,7 +44,8 @@ const networkSlice = createSlice({
     builder.addMatcher(
       articlesApi.endpoints.getArticles.matchFulfilled,
       (state, action) => {
-        if (state.justReconnected) state.syncedCount = action.payload.length;
+        if (state.justReconnected)
+          state.syncedCount = flattenPages(action.payload.pages).length;
       },
     );
   },

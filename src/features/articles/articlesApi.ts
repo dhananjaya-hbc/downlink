@@ -2,17 +2,26 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 import type { Article, ArticleListResponse } from './types';
 
+export const PAGE_SIZE = 20;
+
 export const articlesApi = createApi({
   reducerPath: 'articlesApi',
   baseQuery: fetchBaseQuery({ baseUrl: 'https://api.spaceflightnewsapi.net/v4' }),
-  // Re-run active queries when the connection returns or the app comes back to the foreground.
-  // These need the custom listeners in app/setupNetworkListeners.ts.
+  // Re-run active queries when the connection returns. These need the custom listeners in
+  // app/setupNetworkListeners.ts. (No refetchOnFocus: with many pages loaded, every return
+  // from the browser would re-download all of them.)
   refetchOnReconnect: true,
-  refetchOnFocus: true,
   endpoints: (builder) => ({
-    // Latest 20 articles. We unwrap `results` so callers just get Article[].
-    getArticles: builder.query<Article[], void>({
-      query: () => '/articles/?limit=20',
+    // Infinite list: data.pages is an array of pages (each an Article[]).
+    // The page param is the `offset`: 0, 20, 40, ...
+    getArticles: builder.infiniteQuery<Article[], void, number>({
+      infiniteQueryOptions: {
+        initialPageParam: 0,
+        // A short page means the end of the list. Otherwise ask for the next offset.
+        getNextPageParam: (lastPage, _allPages, lastPageParam) =>
+          lastPage.length < PAGE_SIZE ? undefined : lastPageParam + PAGE_SIZE,
+      },
+      query: ({ pageParam }) => `/articles/?limit=${PAGE_SIZE}&offset=${pageParam}`,
       transformResponse: (response: ArticleListResponse) => response.results,
     }),
     // One article by id. Each id is cached separately.
@@ -22,4 +31,4 @@ export const articlesApi = createApi({
   }),
 });
 
-export const { useGetArticlesQuery, useGetArticleQuery } = articlesApi;
+export const { useGetArticlesInfiniteQuery, useGetArticleQuery } = articlesApi;

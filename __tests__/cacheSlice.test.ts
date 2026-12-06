@@ -33,9 +33,24 @@ const empty = { lastArticles: [], lastSyncedAt: null };
 describe('cacheSlice', () => {
   it('saves the article list and sync time when getArticles succeeds', () => {
     const list = [makeArticle(1), makeArticle(2)];
-    const state = reducer(empty, fulfilled('getArticles', list, 5000));
+    const state = reducer(
+      empty,
+      fulfilled('getArticles', { pages: [list], pageParams: [0] }, 5000),
+    );
     expect(state.lastArticles).toEqual(list);
     expect(state.lastSyncedAt).toBe(5000);
+  });
+
+  it('saves every loaded page, without duplicates', () => {
+    const pages = [
+      [makeArticle(3), makeArticle(2)],
+      [makeArticle(2), makeArticle(1)],
+    ];
+    const state = reducer(
+      empty,
+      fulfilled('getArticles', { pages, pageParams: [0, 20] }),
+    );
+    expect(state.lastArticles.map((a) => a.id)).toEqual([3, 2, 1]);
   });
 
   it('ignores other endpoints such as getArticle', () => {

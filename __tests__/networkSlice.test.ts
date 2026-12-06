@@ -7,7 +7,10 @@ const justBack = { isConnected: true, justReconnected: true, syncedCount: null }
 // The action RTK Query dispatches when getArticles succeeds
 const articlesFulfilled = (count: number) => ({
   type: 'articlesApi/executeQuery/fulfilled',
-  payload: Array.from({ length: count }, (_, id) => ({ id })),
+  payload: {
+    pages: [Array.from({ length: count }, (_, id) => ({ id }))],
+    pageParams: [0],
+  },
   meta: {
     arg: { endpointName: 'getArticles', originalArgs: undefined, type: 'query' },
     requestId: 'test',

@@ -1,31 +1,66 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { FlatList, RefreshControl } from 'react-native';
 
-import { AppText } from '@/components/AppText';
-import { Button } from '@/components/Button';
+import { EmptyState } from '@/components/EmptyState';
+import { ErrorState } from '@/components/ErrorState';
+import { LoadingState } from '@/components/LoadingState';
 import { Screen } from '@/components/Screen';
 import type { TransmissionsStackParamList } from '@/navigation/types';
+import { useTheme } from '@/theme/useTheme';
 import { useGetArticlesQuery } from '../articlesApi';
+import { TelexSlip } from '../components/TelexSlip';
 
 type Props = NativeStackScreenProps<TransmissionsStackParamList, 'Transmissions'>;
 
 export default function TransmissionsScreen({ navigation }: Props) {
-  // TEMPORARY (Step 10): proves the API works. Step 11 replaces this with the real list.
-  const { data, isLoading, error } = useGetArticlesQuery();
+  const { colors } = useTheme();
+  const { data, isLoading, isFetching, error, refetch } = useGetArticlesQuery();
+
+  // Pick exactly one state to show
+  if (isLoading) {
+    return (
+      <Screen>
+        <LoadingState />
+      </Screen>
+    );
+  }
+
+  if (error) {
+    return (
+      <Screen>
+        <ErrorState message="Could not receive transmissions." onRetry={refetch} />
+      </Screen>
+    );
+  }
 
   return (
-    <Screen>
-      <AppText variant="caption">
-        {isLoading
-          ? 'Loading…'
-          : error
-            ? 'Request failed'
-            : `${data?.length} transmissions received`}
-      </AppText>
-      <AppText variant="body">{data?.[0]?.title}</AppText>
-      {/* Params are type-checked: navigate('Details') without { id } would not compile */}
-      <Button
-        label="Open TX-1"
-        onPress={() => navigation.navigate('Details', { id: 1 })}
+    <Screen padded={false}>
+      <FlatList
+        data={data}
+        keyExtractor={(item) => String(item.id)}
+        contentContainerStyle={{ padding: 16, flexGrow: 1 }}
+        renderItem={({ item }) => (
+          <TelexSlip
+            article={item}
+            // Only the id travels to Details; it loads its own data
+            onPress={() => navigation.navigate('Details', { id: item.id })}
+          />
+        )}
+        ListEmptyComponent={
+          // TODO (your turn): write your own title + message in Downlink style
+          <EmptyState title="NO SIGNAL" message="No transmissions available." />
+        }
+        refreshControl={
+          <RefreshControl
+            refreshing={isFetching}
+            onRefresh={() => {
+              refetch(); // wrapped: RefreshControl expects a function that returns nothing
+            }}
+            title="RE-SCANNING FREQUENCIES"
+            tintColor={colors.primary}
+            colors={[colors.primary]}
+          />
+        }
       />
     </Screen>
   );

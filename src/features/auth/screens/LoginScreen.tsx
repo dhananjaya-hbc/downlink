@@ -15,10 +15,9 @@ import { loginSchema, type LoginInput } from '../schemas';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Login'>;
 
-// TODO (your turn): replace with your own message in Downlink style.
-// Remember DummyJSON does not really save new users, so mention the demo account.
+// DummyJSON does not really save new users, so we point to the demo account.
 const REGISTERED_MESSAGE =
-  'Enlistment received. Use the demo account: emilys / emilyspass';
+  'Enlistment logged, Commander. Ground control is simulated: use emilys / emilyspass to board.';
 
 export default function LoginScreen({ navigation, route }: Props) {
   const { colors, spacing } = useTheme();

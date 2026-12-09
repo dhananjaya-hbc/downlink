@@ -43,5 +43,8 @@ describe('favouritesSlice', () => {
     expect(state.items).toHaveLength(0);
   });
 
-  // TODO (your turn): removing an id that is not in the list should leave state unchanged
+  it('removing an id that is not logged leaves state unchanged', () => {
+    const state = reducer(empty, addFavourite(makeArticle(1)));
+    expect(reducer(state, removeFavourite(99))).toEqual(state);
+  });
 });

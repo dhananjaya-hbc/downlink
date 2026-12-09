@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Provider } from 'react-redux';
 
+import { ErrorState } from '@/components/ErrorState';
 import type { Article } from '@/features/articles/types';
 import { LogButton } from '@/features/favourites/components/LogButton';
 import favouritesReducer from '@/features/favourites/favouritesSlice';
@@ -51,7 +52,14 @@ describe('LogButton', () => {
     expect(screen.getByLabelText('Log transmission')).toBeTruthy();
   });
 
-  // TODO (your turn): write a similar test for ErrorState (src/components/ErrorState.tsx):
-  // render it inside <ThemeProvider> with a jest.fn() as onRetry, press the "Retry" button,
-  // and expect the mock to have been called once. Hint: screen.getByLabelText('Retry').
+  it('ErrorState calls onRetry when Retry is pressed', async () => {
+    const onRetry = jest.fn();
+    await render(
+      <ThemeProvider>
+        <ErrorState message="Fault" onRetry={onRetry} />
+      </ThemeProvider>,
+    );
+    await fireEvent.press(screen.getByLabelText('Retry'));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
 });

@@ -75,5 +75,7 @@ describe('selectOfflineArticleById', () => {
     expect(selectOfflineArticleById(2)(state)?.title).toBe('Only in cache');
   });
 
-  // TODO (your turn): an id that is in neither place should return undefined
+  it('returns undefined when the id is in neither place', () => {
+    expect(selectOfflineArticleById(99)(state)).toBeUndefined();
+  });
 });

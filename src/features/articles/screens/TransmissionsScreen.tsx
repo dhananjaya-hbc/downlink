@@ -108,8 +108,10 @@ export default function TransmissionsScreen({ navigation }: Props) {
           />
         )}
         ListEmptyComponent={
-          // TODO (your turn): write your own title + message in Downlink style
-          <EmptyState title="NO SIGNAL" message="No transmissions available." />
+          <EmptyState
+            title="QUIET SKIES"
+            message="No transmissions received yet. Re-scan frequencies."
+          />
         }
         refreshControl={
           <RefreshControl

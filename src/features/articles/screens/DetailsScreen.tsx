@@ -37,8 +37,10 @@ export default function DetailsScreen({ route }: Props) {
   if (!article) {
     return (
       <Screen>
-        {/* TODO (your turn): write your own message in Downlink style */}
-        <ErrorState message="Could not decode this transmission." onRetry={refetch} />
+        <ErrorState
+          message="Transmission garbled. Check your signal and retry."
+          onRetry={refetch}
+        />
       </Screen>
     );
   }

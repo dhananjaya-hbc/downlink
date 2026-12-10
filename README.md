@@ -53,6 +53,10 @@ You play a **commander at a ground station** receiving **transmissions** (space 
 
 ## Getting started
 
+**Android APK:** download `downlink-v1.0.0.apk` from the [v1.0.0 release](https://github.com/dhananjaya-hbc/downlink/releases/tag/v1.0.0) and install it on an Android phone. No computer needed.
+
+To run from source instead:
+
 **Prerequisites:** Node.js 22 or newer, npm, and the **Expo Go** app on your phone (same Wi-Fi as your computer).
 
 ```bash

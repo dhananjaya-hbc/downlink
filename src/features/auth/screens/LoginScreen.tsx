@@ -4,8 +4,10 @@ import { useForm } from 'react-hook-form';
 import { ScrollView, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { BrandHeader } from '@/components/BrandHeader';
 import { Button } from '@/components/Button';
 import { ControlledTextField } from '@/components/ControlledTextField';
+import { FormSheet } from '@/components/FormSheet';
 import { Screen } from '@/components/Screen';
 import type { AuthStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/useTheme';
@@ -36,60 +38,60 @@ export default function LoginScreen({ navigation, route }: Props) {
   return (
     <Screen>
       <ScrollView keyboardShouldPersistTaps="handled">
-        <AppText variant="title" style={{ marginTop: spacing.xl }}>
-          CREW ACCESS FORM
-        </AppText>
-        <AppText variant="caption" style={{ marginBottom: spacing.xl }}>
-          Demo account: emilys / emilyspass
-        </AppText>
-
-        {justRegistered ? (
-          <AppText
-            color={colors.success}
-            accessibilityRole="alert"
-            style={{ marginBottom: spacing.lg }}
-          >
-            {REGISTERED_MESSAGE}
+        <BrandHeader />
+        <FormSheet title="CREW ACCESS FORM" code="FORM 27-B">
+          <AppText variant="caption" style={{ marginBottom: spacing.lg }}>
+            Demo account: emilys / emilyspass
           </AppText>
-        ) : null}
 
-        <ControlledTextField
-          control={control}
-          name="username"
-          label="Username"
-          autoCapitalize="none"
-          autoCorrect={false}
-        />
-        <ControlledTextField
-          control={control}
-          name="password"
-          label="Password"
-          secureTextEntry
-          autoCapitalize="none"
-        />
+          {justRegistered ? (
+            <AppText
+              color={colors.success}
+              accessibilityRole="alert"
+              style={{ marginBottom: spacing.lg }}
+            >
+              {REGISTERED_MESSAGE}
+            </AppText>
+          ) : null}
 
-        {error ? (
-          <AppText
-            color={colors.danger}
-            accessibilityRole="alert"
-            style={{ marginBottom: spacing.md }}
-          >
-            {getAuthErrorMessage(error)}
-          </AppText>
-        ) : null}
+          <ControlledTextField
+            control={control}
+            name="username"
+            label="Username"
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+          <ControlledTextField
+            control={control}
+            name="password"
+            label="Password"
+            secureTextEntry
+            autoCapitalize="none"
+          />
 
-        <Button
-          label="Initiate Downlink"
-          icon="radio"
-          loading={isLoading}
-          onPress={handleSubmit(onSubmit)}
-        />
-        <View style={{ height: spacing.md }} />
-        <Button
-          label="Enlist"
-          variant="outline"
-          onPress={() => navigation.navigate('Register')}
-        />
+          {error ? (
+            <AppText
+              color={colors.danger}
+              accessibilityRole="alert"
+              style={{ marginBottom: spacing.md }}
+            >
+              {getAuthErrorMessage(error)}
+            </AppText>
+          ) : null}
+
+          <Button
+            label="Initiate Downlink"
+            icon="radio"
+            loading={isLoading}
+            onPress={handleSubmit(onSubmit)}
+          />
+          <View style={{ height: spacing.md }} />
+          <Button
+            label="Enlist"
+            variant="outline"
+            onPress={() => navigation.navigate('Register')}
+          />
+        </FormSheet>
       </ScrollView>
     </Screen>
   );

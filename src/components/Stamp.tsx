@@ -22,14 +22,23 @@ export function Stamp({ label, color, rotate = -6 }: Props) {
         borderWidth: 2,
         borderColor: tint,
         borderRadius: radius.sm,
-        paddingHorizontal: spacing.sm,
-        paddingVertical: spacing.xs,
+        padding: 2, // gap between the two rings, like a real rubber stamp
+        opacity: 0.92,
         transform: [{ rotate: `${rotate}deg` }],
       }}
     >
-      <AppText variant="label" color={tint} style={{ fontWeight: 'bold' }}>
-        {label}
-      </AppText>
+      <View
+        style={{
+          borderWidth: 1,
+          borderColor: tint,
+          paddingHorizontal: spacing.sm,
+          paddingVertical: 2,
+        }}
+      >
+        <AppText variant="label" color={tint} style={{ fontWeight: 'bold' }}>
+          {label}
+        </AppText>
+      </View>
     </View>
   );
 }

@@ -14,7 +14,20 @@ export function ErrorState({ message, onRetry }: Props) {
   const { colors, spacing } = useTheme();
   return (
     <View style={{ alignItems: 'center', padding: spacing.xl }}>
-      <Feather name="alert-triangle" size={40} color={colors.danger} />
+      <View
+        style={{
+          width: 80,
+          height: 80,
+          borderRadius: 40,
+          borderWidth: 2,
+          borderStyle: 'dashed',
+          borderColor: colors.danger,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Feather name="alert-triangle" size={36} color={colors.danger} />
+      </View>
       <AppText variant="heading" style={{ marginTop: spacing.md }}>
         SIGNAL FAULT
       </AppText>

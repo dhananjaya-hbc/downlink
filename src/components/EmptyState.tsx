@@ -13,7 +13,20 @@ export function EmptyState({ title, message }: Props) {
   const { colors, spacing } = useTheme();
   return (
     <View style={{ alignItems: 'center', padding: spacing.xl }}>
-      <Feather name="inbox" size={40} color={colors.textMuted} />
+      <View
+        style={{
+          width: 80,
+          height: 80,
+          borderRadius: 40,
+          borderWidth: 2,
+          borderStyle: 'dashed',
+          borderColor: colors.textMuted,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Feather name="inbox" size={36} color={colors.textMuted} />
+      </View>
       <AppText variant="heading" style={{ marginTop: spacing.md }}>
         {title}
       </AppText>

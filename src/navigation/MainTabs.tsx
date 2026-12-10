@@ -17,8 +17,17 @@ export default function MainTabs() {
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
-        tabBarLabelStyle: { fontFamily: fontFamily.mono, fontSize: 11 },
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          borderTopWidth: 2,
+        },
+        tabBarLabelStyle: {
+          fontFamily: fontFamily.monoBold,
+          fontSize: 11,
+          letterSpacing: 1,
+          textTransform: 'uppercase',
+        },
       }}
     >
       <Tab.Screen

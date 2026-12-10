@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { useTheme } from '@/theme/useTheme';
+import { PaperCard } from './PaperCard';
 import { AppText } from './AppText';
 
 // "RECEIVING▌" with a blinking cursor + 3 skeleton slips
 export function LoadingState() {
-  const { colors, spacing, radius, borderWidth } = useTheme();
+  const { colors, spacing } = useTheme();
   const [cursorOn, setCursorOn] = useState(true);
 
   useEffect(() => {
@@ -20,19 +21,36 @@ export function LoadingState() {
         RECEIVING{cursorOn ? '▌' : ' '}
       </AppText>
       {[0, 1, 2].map((i) => (
-        <View
-          key={i}
-          style={{
-            height: 110,
-            marginBottom: spacing.md,
-            backgroundColor: colors.surface,
-            borderWidth,
-            borderColor: colors.border,
-            borderStyle: 'dashed',
-            borderRadius: radius.sm,
-            opacity: 0.6,
-          }}
-        />
+        // Blank slip: header band + three "ink" bars
+        <PaperCard key={i} style={{ marginBottom: spacing.lg }}>
+          <View style={{ height: 28, backgroundColor: colors.secondary, opacity: 0.5 }} />
+          <View style={{ padding: spacing.md, gap: spacing.sm }}>
+            <View
+              style={{
+                height: 14,
+                width: '80%',
+                backgroundColor: colors.textMuted,
+                opacity: 0.35,
+              }}
+            />
+            <View
+              style={{
+                height: 14,
+                width: '95%',
+                backgroundColor: colors.textMuted,
+                opacity: 0.25,
+              }}
+            />
+            <View
+              style={{
+                height: 14,
+                width: '60%',
+                backgroundColor: colors.textMuted,
+                opacity: 0.25,
+              }}
+            />
+          </View>
+        </PaperCard>
       ))}
     </View>
   );

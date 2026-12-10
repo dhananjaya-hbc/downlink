@@ -42,4 +42,12 @@ Before every commit, `tsc --noEmit`, `npm run lint`, `npm test` and Prettier wer
 
 ## My own corrections and changes
 
-> _To be filled in by me: at least one concrete case where I changed or corrected AI output myself, what I changed, and why. Only include things I actually did._
+These are the times I changed or corrected what the AI produced, or told it to work differently. I list only what I did.
+
+1. **A command that failed in my shell (Step 0).** The AI gave me a `shopt -s dotglob` command. I ran it in zsh and it failed. I pasted the error back, so the AI replaced it with explicit `mv` commands. I caught this by running the command myself, not by trusting it.
+2. **The list showed the same 20 articles.** I noticed that the app always loaded the same news, and I asked for posts to load while scrolling. The first version only fetched one page. I changed the requirement, and the AI rebuilt the list as an infinite query with de-duplication.
+3. **Quiz answers.** After the first quick-check questions I told the AI to give the answers too. That is now a saved rule for the rest of the project.
+4. **The scope of the UI redesign.** The AI offered three options. I chose to polish the Apollo Telex theme and not switch to a new look, and I asked for all four screen groups (login, list, details, logbook and station).
+5. **Key decisions.** I asked the AI to write this section. It declined because the assignment needs my own words, so I answered its questions in chat and those answers are in the README.
+
+I have not hand-edited the AI's code. The small "your turn" tasks were finished by the AI at my request, as listed above. I will add any further change I make myself (for example the values I tune in `PaperCard` and `Button`) before I submit.

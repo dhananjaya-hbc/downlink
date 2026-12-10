@@ -13,6 +13,12 @@ You play a **commander at a ground station** receiving **transmissions** (space 
 | Bonus             | Dark mode toggle (Night Ops), remembered after restart. Also RNTL component tests.                                           |
 | Data              | [Spaceflight News API v4](https://api.spaceflightnewsapi.net/v4/docs/) (articles), [DummyJSON](https://dummyjson.com) (auth) |
 
+## Demo video
+
+▶ [Watch the demo video (Google Drive, under 3 minutes)](https://drive.google.com/file/d/1uvlVKIi4yA5leq9BU2__u4ONYLLxzgui/view?usp=share_link): app flow, then a code walkthrough of the technologies and the offline-first twist.
+
+**Android APK:** [v1.0.0 release](https://github.com/dhananjaya-hbc/downlink/releases/tag/v1.0.0)
+
 ## Screenshots
 
 | Login                                | Transmissions (Home)               | Transmission Decoded (Details)           |

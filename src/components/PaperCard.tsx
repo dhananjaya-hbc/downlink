@@ -10,7 +10,7 @@ interface Props {
 }
 
 // A paper slip with a solid offset layer behind it (flat "printed" depth, no blur).
-export function PaperCard({ children, style, offset = 4 }: Props) {
+export function PaperCard({ children, style, offset = 6 }: Props) {
   const { colors, radius, borderWidth, mode } = useTheme();
 
   return (

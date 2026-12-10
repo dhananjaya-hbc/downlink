@@ -5,7 +5,7 @@ import type { ComponentProps } from 'react';
 import { useTheme } from '@/theme/useTheme';
 import { AppText } from './AppText';
 
-const SLAB = 3; // offset of the layer behind the button
+const SLAB = 5; // offset of the layer behind the button
 
 interface Props {
   label: string;

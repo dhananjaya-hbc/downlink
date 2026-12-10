@@ -49,5 +49,6 @@ These are the times I changed or corrected what the AI produced, or told it to w
 3. **Quiz answers.** After the first quick-check questions I told the AI to give the answers too. That is now a saved rule for the rest of the project.
 4. **The scope of the UI redesign.** The AI offered three options. I chose to polish the Apollo Telex theme and not switch to a new look, and I asked for all four screen groups (login, list, details, logbook and station).
 5. **Key decisions.** I asked the AI to write this section. It declined because the assignment needs my own words, so I answered its questions in chat and those answers are in the README.
+6. **Depth of the buttons and cards.** I tried different offset values on my phone and changed the button depth (`SLAB`) from 3 to 5 and the card depth (`offset`) from 4 to 6. The AI had suggested 3 and 4. I picked the new values myself by looking at the result. (The AI helped word this entry, but the change and the choice were mine.)
 
-I have not hand-edited the AI's code. The small "your turn" tasks were finished by the AI at my request, as listed above. I will add any further change I make myself (for example the values I tune in `PaperCard` and `Button`) before I submit.
+Apart from that, the AI wrote the code. The small "your turn" tasks were finished by the AI at my request, as listed above.

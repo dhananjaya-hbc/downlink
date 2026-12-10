@@ -93,7 +93,7 @@ src/
     offline/      networkSlice, cacheSlice, selectors, SignalDot, HazardBanner
     station/      Station screen, themeSlice
   theme/        tokens (colours, spacing, fonts), ThemeProvider, useTheme
-  components/   AppText, Button, TextField, Stamp, Screen, loading/error/empty states
+  components/   AppText, Button, TextField, Stamp, Screen, PaperCard, FormSheet, BrandHeader, loading/error/empty states
   utils/        relativeTime, formatEntry
 __tests__/      Jest and RNTL tests
 ```
@@ -143,7 +143,9 @@ npm test
 - **Validation:** Zod login and register rules (`schemas.test.ts`).
 - **Reducers:** favourites, cache, network and theme slices.
 - **Utilities:** relative time, logbook entry numbers, page merging with de-duplication.
-- **Component test (RNTL):** the log button toggles a favourite and updates its accessibility label.
+- **Component tests (RNTL):** the log button toggles a favourite and updates its accessibility label; the error state's Retry button calls `onRetry`.
+
+41 tests in 9 suites pass, and `npm run lint` reports 0 errors.
 
 ## Key decisions
 

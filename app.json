@@ -39,6 +39,12 @@
     ],
     "experiments": {
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ffd98a94-8965-4ca1-80ce-fe7b1c6010ea"
+      }
+    },
+    "owner": "dhananjaya_c"
   }
 }

@@ -7,7 +7,7 @@ export interface User {
 }
 
 interface AuthState {
-  user: User | null; // in memory only; the token lives in SecureStore (Step 7)
+  user: User | null; // profile only (persisted for offline start); the token lives in SecureStore
 }
 
 const initialState: AuthState = { user: null };

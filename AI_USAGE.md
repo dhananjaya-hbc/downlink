@@ -13,10 +13,6 @@
 - **Writing the README** (setup, architecture and the offline design).
 - **Small tasks left for me.** Several "your turn" tasks were completed by AI at my request: the digit rule for passwords, the offline login message, the Enlist success message, the `formatEntry` padding, the Station "Last sync" row, and four small tests. I am listing them here so it is clear which lines I did not write myself.
 
-## What AI did not write
-
-- **The Key decisions section of the README.** The assistant declined to write it. It asked me questions instead, and I answered them in my own words. It then checked my answers against the code for accuracy.
-
 ## How I checked AI output
 
 Before every commit, `tsc --noEmit`, `npm run lint`, `npm test` and Prettier were run. Several AI mistakes were caught only because of that (see below). I also checked real API responses (for example the Spaceflight News response shape) before writing the types.
